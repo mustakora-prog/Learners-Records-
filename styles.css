@@ -1,0 +1,597 @@
+/* ============================================================
+   Design tokens
+   Grounded in the teacher's own record-keeping tools: the roll
+   book, the report card, the red-pen stamp on a graded paper.
+   ============================================================ */
+:root {
+  --ink-navy: #1B2A4A;
+  --ink-navy-light: #2C3F66;
+  --slate-green: #2F4A3E;
+  --parchment: #F6F1E4;
+  --parchment-dim: #EFE8D6;
+  --paper-line: #DCD2B6;
+  --stamp-red: #A8362B;
+  --stamp-red-bg: #F5E1DE;
+  --sage: #4C6E52;
+  --sage-bg: #E3EAE0;
+  --amber: #A9761F;
+  --amber-bg: #F3E6C9;
+  --ink-charcoal: #262420;
+  --ink-faded: #6B6659;
+  --white: #FFFDF8;
+
+  --font-display: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-data: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --radius: 3px;
+  --nav-width: 220px;
+  --shadow-card: 0 1px 2px rgba(27, 42, 74, 0.08), 0 1px 6px rgba(27, 42, 74, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--parchment);
+  color: var(--ink-charcoal);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink-navy);
+  margin: 0 0 0.4em 0;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.2rem; }
+h3 { font-size: 1rem; }
+
+a { color: inherit; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--ink-navy);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   App shell
+   ============================================================ */
+#app-shell {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.sidebar {
+  width: var(--nav-width);
+  flex-shrink: 0;
+  background: var(--ink-navy);
+  color: var(--parchment);
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 0.9rem;
+}
+
+.sidebar .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.4rem;
+  padding: 0 0.3rem;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--parchment);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  transform: rotate(-8deg);
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.brand-name small {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.68rem;
+  color: #B9C2D6;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.nav-list a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+  color: #D7DCE8;
+}
+
+.nav-list a .nav-icon {
+  width: 1.1em;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.nav-list a:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+.nav-list a.active {
+  background: var(--parchment);
+  color: var(--ink-navy);
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+.sidebar-footer .term-select {
+  width: 100%;
+  background: rgba(255,255,255,0.08);
+  color: var(--parchment);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius);
+  padding: 0.4rem;
+  font-size: 0.82rem;
+}
+
+/* Mobile bottom nav shown < 720px */
+.bottom-nav {
+  display: none;
+}
+
+#main {
+  flex: 1;
+  min-width: 0;
+  padding: 1.6rem 2rem 3rem;
+  max-width: 1100px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.3rem;
+  flex-wrap: wrap;
+}
+
+.page-header p.subtitle {
+  margin: 0.1rem 0 0;
+  color: var(--ink-faded);
+  font-size: 0.92rem;
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--ink-navy);
+  background: var(--ink-navy);
+  color: var(--white);
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover { background: var(--ink-navy-light); }
+
+.btn.secondary {
+  background: transparent;
+  color: var(--ink-navy);
+}
+.btn.secondary:hover { background: rgba(27,42,74,0.06); }
+
+.btn.danger {
+  background: var(--stamp-red);
+  border-color: var(--stamp-red);
+}
+.btn.danger:hover { filter: brightness(1.08); }
+
+.btn.small {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.78rem;
+}
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.icon-btn {
+  background: transparent;
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius);
+  padding: 0.3rem 0.5rem;
+  cursor: pointer;
+  color: var(--ink-navy);
+}
+.icon-btn:hover { background: var(--parchment-dim); }
+
+/* ============================================================
+   Cards / ledger surfaces
+   ============================================================ */
+.card {
+  background: var(--white);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 1.1rem;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1.3rem;
+}
+
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--paper-line);
+  border-left: 4px solid var(--ink-navy);
+  border-radius: var(--radius);
+  padding: 0.8rem 0.95rem;
+}
+
+.stat-card .stat-value {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ink-navy);
+  line-height: 1.1;
+}
+
+.stat-card .stat-label {
+  font-size: 0.78rem;
+  color: var(--ink-faded);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 0.2rem;
+}
+
+/* Class chips on dashboard */
+.class-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.9rem;
+}
+
+.class-card {
+  background: var(--white);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius);
+  padding: 0.95rem 1.05rem;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  box-shadow: var(--shadow-card);
+  border-top: 5px solid var(--class-color, var(--ink-navy));
+}
+
+.class-card:hover { transform: translateY(-1px); }
+
+.class-card .class-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ink-navy);
+}
+
+.class-card .class-meta {
+  font-size: 0.82rem;
+  color: var(--ink-faded);
+  margin-top: 0.15rem;
+}
+
+.class-card .class-count {
+  margin-top: 0.6rem;
+  font-family: var(--font-data);
+  font-size: 0.8rem;
+  color: var(--ink-charcoal);
+}
+
+/* ============================================================
+   Ledger table
+   ============================================================ */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+table.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+table.ledger thead th {
+  text-align: left;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-faded);
+  border-bottom: 2px solid var(--ink-navy);
+  padding: 0.6rem 0.7rem;
+  background: var(--parchment-dim);
+  position: sticky;
+  top: 0;
+}
+
+table.ledger td {
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--paper-line);
+  vertical-align: middle;
+}
+
+table.ledger tbody tr:hover { background: var(--parchment-dim); }
+
+table.ledger td.num, table.ledger th.num {
+  font-family: var(--font-data);
+  text-align: right;
+}
+
+table.ledger a.learner-link {
+  color: var(--ink-navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+table.ledger a.learner-link:hover { text-decoration: underline; }
+
+/* ============================================================
+   Stamp badges — the signature element.
+   Attendance / behaviour / grade status shown as a rotated,
+   circular rubber-stamp mark, echoing a teacher's red pen.
+   ============================================================ */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.3em;
+  padding: 0.15em 0.55em;
+  border-radius: 999px;
+  font-family: var(--font-data);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border: 1.5px solid currentColor;
+  transform: rotate(-3deg);
+}
+
+.stamp.present { color: var(--sage); background: var(--sage-bg); }
+.stamp.absent  { color: var(--stamp-red); background: var(--stamp-red-bg); }
+.stamp.late    { color: var(--amber); background: var(--amber-bg); }
+.stamp.excused { color: var(--ink-navy); background: #E5E9F1; }
+
+.stamp.positive { color: var(--sage); background: var(--sage-bg); }
+.stamp.concern  { color: var(--stamp-red); background: var(--stamp-red-bg); }
+.stamp.neutral  { color: var(--ink-faded); background: var(--parchment-dim); }
+
+button.stamp-toggle {
+  cursor: pointer;
+  font-family: var(--font-data);
+  transition: transform 0.08s ease;
+}
+button.stamp-toggle:active { transform: rotate(-3deg) scale(0.94); }
+
+/* ============================================================
+   Forms
+   ============================================================ */
+.field {
+  margin-bottom: 0.9rem;
+}
+.field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-navy);
+  margin-bottom: 0.3rem;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.6rem;
+  background: var(--white);
+  color: var(--ink-charcoal);
+}
+.field textarea { min-height: 5em; resize: vertical; }
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+/* ============================================================
+   Modal / dialog
+   ============================================================ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(27, 20, 10, 0.4);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4vh 1rem;
+  overflow-y: auto;
+  z-index: 50;
+}
+.modal {
+  background: var(--parchment);
+  border-radius: var(--radius);
+  border: 1px solid var(--paper-line);
+  max-width: 480px;
+  width: 100%;
+  padding: 1.3rem 1.4rem;
+  box-shadow: 0 12px 32px rgba(27,20,10,0.25);
+}
+.modal-close {
+  float: right;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--ink-faded);
+}
+
+/* ============================================================
+   Empty states
+   ============================================================ */
+.empty-state {
+  text-align: center;
+  padding: 2.6rem 1rem;
+  color: var(--ink-faded);
+}
+.empty-state h3 { color: var(--ink-faded); }
+
+/* Toast */
+#toast {
+  position: fixed;
+  bottom: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  background: var(--ink-navy);
+  color: var(--white);
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius);
+  font-size: 0.86rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 100;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Offline indicator */
+.offline-pill {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--amber);
+  background: var(--amber-bg);
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  margin-top: 0.6rem;
+}
+.offline-pill.show { display: inline-flex; }
+.offline-pill .dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--amber);
+}
+
+/* ============================================================
+   Responsive: collapse sidebar into bottom nav under 720px
+   ============================================================ */
+@media (max-width: 720px) {
+  #app-shell { flex-direction: column; }
+
+  .sidebar { display: none; }
+
+  #main {
+    padding: 1.1rem 1rem 5.5rem;
+    max-width: 100%;
+  }
+
+  .bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--ink-navy);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    z-index: 40;
+    padding: 0.3rem 0.2rem calc(0.3rem + env(safe-area-inset-bottom));
+  }
+
+  .bottom-nav a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    text-decoration: none;
+    color: #B9C2D6;
+    font-size: 0.62rem;
+    padding: 0.3rem 0.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .bottom-nav a .nav-icon { font-size: 1.05rem; }
+
+  .bottom-nav a.active { color: var(--parchment); font-weight: 700; }
+
+  .field-row { grid-template-columns: 1fr; }
+}
